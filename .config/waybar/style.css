@@ -111,6 +111,22 @@ tooltip label {
 }
 #custom-mpd {
     padding: 0 12px;
-    color: #cba6f7;
     font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+#custom-mpd.playing {
+    color: #a6e3a1;
+}
+
+#custom-mpd.paused {
+    color: #f9e2af;
+}
+
+#custom-mpd.stopped {
+    color: #9399b2;
+}
+
+#custom-mpd.disconnected {
+    color: #f38ba8;
 }
