@@ -12,7 +12,7 @@ alias vim='nvim'
 alias lg='lazygit'
 alias ..='cd ..'
 export PATH="~/bin:~/go/bin:/usr/local/go/bin:$PATH"
-
+export PATH="$PATH:$(go env GOPATH)/bin"
 parse_git_branch() {
      local branch="$(git branch --show-current 2>/dev/null)"
     local branch_truncated="${branch:0:30}"
