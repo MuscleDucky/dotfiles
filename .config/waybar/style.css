@@ -86,3 +86,31 @@ tooltip label {
     min-width: 300px;
 
 }
+#mpd {
+    padding: 0 12px;
+    margin: 4px 5px;
+    color: #cba6f7;
+    background: #313244;
+    border-radius: 8px;
+}
+
+#mpd.playing {
+    color: #a6e3a1;
+}
+
+#mpd.paused {
+    color: #f9e2af;
+}
+
+#mpd.stopped {
+    color: #9399b2;
+}
+
+#mpd.disconnected {
+    color: #f38ba8;
+}
+#custom-mpd {
+    padding: 0 12px;
+    color: #cba6f7;
+    font-weight: 500;
+}

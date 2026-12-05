@@ -1,7 +1,7 @@
 {
     "layer": "top",
    // "modules-left": ["hyprland/workspaces", "hyprland/submap", "custom/media-now-playing"],
-    "modules-left": ["hyprland/workspaces", "hyprland/submap"],
+    "modules-left": ["hyprland/workspaces", "hyprland/submap", "custom/mpd"],
     "modules-center": ["clock"],
     "modules-right": ["group/volume", "battery", "network", "cpu", "memory", "bluetooth"],
     "hyprland/window": {
@@ -84,5 +84,36 @@
         "return-type": "string",
         "escape": true,
         "tooltip": false,
-    }
+    },
+    "mpd": {
+    "server": "localhost",
+    "port": 6600,
+    "format": "{stateIcon} {title}",
+    "format-disconnected": "󰝛 MPD disconnected",
+    "format-stopped": "󰓛 MPD stopped",
+    "format-paused": "󰏤 {artist} - {title}",
+    "format-playing": "󰐊 {artist} - {title}",
+    "state-icons": {
+        "playing": "󰐊",
+        "paused": "󰏤"
+    },
+    "tooltip": true,
+    "max-length": 40,
+    "interval": 2,
+    "on-click": "mpc toggle",
+    "on-click-right": "mpc next",
+    "on-click-middle": "mpc prev",
+    "on-scroll-up": "mpc volume +2",
+    "on-scroll-down": "mpc volume -2"
+},
+"custom/mpd": {
+    "exec": "~/.config/waybar/custom-modules/media/mpd-scroll.sh",
+    "return-type": "plain",
+    "restart-interval": 1,
+    "format": "{}",
+    "tooltip": false,
+    "on-click": "mpc toggle",
+    "on-click-right": "mpc next",
+    "on-click-middle": "mpc prev"
 }
+} 
