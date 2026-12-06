@@ -17,4 +17,7 @@ hl.monitor({
     mode     = "1920x1080",
     position = "1920x0",
     scale    = "1",
+    vrr = false
 })
+
+hl.workspace_rule({workspace = "2", monitor = "DP-2", default = true})
