@@ -116,7 +116,7 @@ return {
 		gopls = {
 			semanticTokens = true,
 			gofumpt = true,
-
+			usePlaceHolders = true,
 			staticcheck = true,
 
 			analyses = {
