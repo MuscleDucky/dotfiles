@@ -26,8 +26,9 @@ map("n", "<leader>e", vim.diagnostic.open_float, {
 })
 
 vim.cmd.colorscheme('vague')
-
 vim.lsp.enable({ "lua_ls", "gopls" })
+
+dofile(vim.fn.stdpath("config") .. "/config/go.lua")
 
 vim.api.nvim_create_autocmd('LspAttach', {
 	callback = function(ev)
