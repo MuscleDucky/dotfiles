@@ -13,6 +13,13 @@ vim.opt.clipboard = "unnamedplus"
 vim.g.mapleader = " "
 
 require "mini.pick".setup()
+require("nvim-treesitter").setup({
+    install_dir = vim.fn.stdpath("data") .. "/site",
+		auto_install = false,
+
+})
+
+
 local map = vim.keymap.set
 map({ 'n', 'v', 'x' }, '<leader>y', '"+y<CR>')
 map({ 'n', 'v', 'x' }, '<leader>d', '"+d<CR>')
