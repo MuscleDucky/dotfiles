@@ -15,6 +15,7 @@ vim.g.mapleader = " "
 
 require "mini.pick".setup()
 require("config.dap")
+require("config.snippets").setup()
 require("nvim-treesitter").setup({
 	install_dir = vim.fn.stdpath("data") .. "/site",
 	auto_install = false,
