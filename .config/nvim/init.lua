@@ -52,3 +52,22 @@ vim.api.nvim_create_autocmd('FileType', {
         })
     end,
 })
+
+-- Highlight when yanking (copying) text
+--  Try it with `yap` in normal mode
+--  See `:help vim.highlight.on_yank()`
+vim.api.nvim_set_hl(0, "YankHighlight", {
+ 		bg = "#3D3820",
+    fg = "#FFD700",
+    bold = true,
+})
+vim.api.nvim_create_autocmd("TextYankPost", {
+	desc = "Highlight when yanking (copying) text",
+	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+	callback = function()
+		vim.highlight.on_yank({
+            higroup = "YankHighlight",
+            timeout = 250,
+        })
+	end,
+})
