@@ -65,32 +65,42 @@
 ---
 
 local root_markers1 = {
-  '.emmyrc.json',
-  '.luarc.json',
-  '.luarc.jsonc',
+	'.emmyrc.json',
+	'.luarc.json',
+	'.luarc.jsonc',
 }
 local root_markers2 = {
-  '.luacheckrc',
-  '.stylua.toml',
-  'stylua.toml',
-  'selene.toml',
-  'selene.yml',
+	'.luacheckrc',
+	'.stylua.toml',
+	'stylua.toml',
+	'selene.toml',
+	'selene.yml',
 }
 
 ---@type vim.lsp.Config
 return {
-  cmd = { 'lua-language-server' },
-  filetypes = { 'lua' },
-  root_markers = vim.fn.has('nvim-0.11.3') == 1 and { root_markers1, root_markers2, { '.git' } }
-    or vim.list_extend(vim.list_extend(root_markers1, root_markers2), { '.git' }),
-  ---@type lspconfig.settings.lua_ls
-  settings = {
-    Lua = {
-      codeLens = { enable = true },
-      hint = { enable = true, semicolon = 'Disable' },
+	cmd = { 'lua-language-server' },
+	filetypes = { 'lua' },
+	root_markers = vim.fn.has('nvim-0.11.3') == 1 and { root_markers1, root_markers2, { '.git' } }
+			or vim.list_extend(vim.list_extend(root_markers1, root_markers2), { '.git' }),
+	---@type lspconfig.settings.lua_ls
+	settings = {
+		Lua = {
+			codeLens = { enable = true },
+			hint = { enable = true, semicolon = 'Disable' },
 			workspace = {
-				library = vim.api.nvim_get_runtime_file("", true),
+				library = (function()
+					local config_dir = vim.uv.fs_realpath(vim.fn.stdpath("config"))
+					local root_dir = vim.uv.fs_realpath(vim.fn.getcwd())
+
+					if config_dir and root_dir
+							and root_dir:find(config_dir, 1, true) == 1 then
+						return vim.api.nvim_get_runtime_file("", true)
+					end
+
+					return {}
+				end)(),
 			},
-    },
-  },
+		},
+	},
 }
