@@ -32,10 +32,22 @@ dofile(vim.fn.stdpath("config") .. "/config/go.lua")
 
 vim.api.nvim_create_autocmd('LspAttach', {
 	callback = function(ev)
+		local buf = ev.buf
 		local client = vim.lsp.get_client_by_id(ev.data.client_id)
 		if client:supports_method('textDocument/completion') then
 			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
 		end
+      vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { buffer = buf, desc = '[G]oto [D]efinition' })
+      vim.keymap.set('n', 'gr', vim.lsp.buf.references, { buffer = buf, desc = '[G]oto [R]eferences' })
 	end,
 })
 vim.cmd("set completeopt+=noselect")
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'qf',
+    callback = function()
+        vim.keymap.set('n', '<CR>', '<CR><cmd>cclose<CR>', {
+            buffer = true,
+            remap = true,
+        })
+    end,
+})
