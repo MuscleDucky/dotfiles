@@ -10,9 +10,11 @@ vim.opt.ignorecase = true
 vim.opt.termguicolors = true
 vim.opt.smartindent = true
 vim.opt.clipboard = "unnamedplus"
+vim.opt.splitright = true
 vim.g.mapleader = " "
 
 require "mini.pick".setup()
+require("config.dap")
 require("nvim-treesitter").setup({
 	install_dir = vim.fn.stdpath("data") .. "/site",
 	auto_install = false,
@@ -30,15 +32,17 @@ require("nvim-treesitter").setup({
 })
 
 
+
 local map = vim.keymap.set
-map({ 'n', 'v', 'x' }, '<leader>y', '"+y<CR>')
-map({ 'n', 'v', 'x' }, '<leader>d', '"+d<CR>')
 map('n', '<leader>o', ':update<CR> :source<CR>')
 map('n', '<leader>w', ':write<CR>')
 map('n', '<leader>q', ':quit<CR>')
 map('n', '<leader>lf', vim.lsp.buf.format)
 map('n', '<leader>f', ":Pick files<CR>")
 map('n', '<leader>fw', ":Pick grep_live<CR>")
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", {
+    desc = "Clear search highlight",
+})
 map("n", "<leader>e", vim.diagnostic.open_float, {
 	desc = "Show diagnostic message",
 })
