@@ -9,6 +9,7 @@ vim.opt.undofile = true
 vim.opt.ignorecase = true
 vim.opt.termguicolors = true
 vim.opt.smartindent = true
+vim.opt.clipboard = "unnamedplus"
 vim.g.mapleader = " "
 
 require "mini.pick".setup()
